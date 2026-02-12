@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestion des Médecins</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Gestion des Médecins (Secrétaire)</h1>
+
+  <!-- Ajouter médecin -->
+  <section>
+    <h2>Ajouter un médecin</h2>
+    <input id="nom" placeholder="Nom">
+    <input id="prenom" placeholder="Prénom">
+    <input id="specialite" placeholder="Spécialité">
+    <input id="telephone" placeholder="Téléphone">
+    <input id="email" placeholder="Email">
+    <button onclick="ajouterMedecin()">Ajouter</button>
+  </section>
+
+  <!-- Modifier médecin -->
+  <section>
+    <h2>Modifier un médecin</h2>
+    <input id="modId" placeholder="ID du médecin">
+    <input id="modNom" placeholder="Nom">
+    <input id="modPrenom" placeholder="Prénom">
+    <input id="modSpecialite" placeholder="Spécialité">
+    <input id="modTelephone" placeholder="Téléphone">
+    <input id="modEmail" placeholder="Email">
+    <button onclick="modifierMedecin()">Modifier</button>
+  </section>
+
+  <!-- Rechercher médecin -->
+  <section>
+    <h2>Rechercher médecin par ID</h2>
+    <input id="searchId" placeholder="ID du médecin">
+    <button onclick="chercherMedecin()">Rechercher</button>
+    <pre id="resultat"></pre>
+  </section>
+
+  <!-- Liste médecins -->
+  <section>
+    <h2>Liste des médecins</h2>
+    <button onclick="listerMedecins()">Afficher</button>
+    <pre id="liste"></pre>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

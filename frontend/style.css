@@ -1,0 +1,88 @@
+/* ===== Style général ===== */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background:url("../assets/clinicPP.jpg"); /* bleu très clair pour un effet médical */
+  margin: 0;
+  padding: 20px;
+}
+
+h1, h2 {
+  text-align: center;
+  color: #2a6f8f; /* bleu foncé agréable */
+}
+
+section {
+  background: rgba(165, 208, 239, 0.3);
+  padding: 20px;
+  margin: 20px auto;
+  border-radius: 10px;
+  max-width: 600px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* ===== Champs et boutons ===== */
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #b0cde3;
+  box-sizing: border-box;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  color: white;
+  background: #2a6f8f; 
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background: #6faee1; /* vert légèrement plus foncé au hover */
+}
+
+/* ===== Tables ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th, td {
+  border: 1px solid #b0cde3;
+  padding: 12px;
+  text-align: center;
+}
+
+th {
+  background: #2a6f8f; /* bleu foncé pour entête */
+  color: white;
+}
+
+/* ===== Pré pour résultats ===== */
+pre {
+  background: #f0f8ff; /* bleu très clair */
+  padding: 10px;
+  border-radius: 6px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 650px) {
+  section {
+    margin: 10px;
+    padding: 15px;
+  }
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Espace Médecin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>Mes rendez-vous</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Patient</th>
+        <th>Date</th>
+        <th>Heure</th>
+      </tr>
+    </thead>
+    <tbody id="rdvTable"></tbody>
+  </table>
+
+  <script>
+    // Vérifie rôle
+    if (localStorage.getItem("role") !== "medecin") {
+      alert("Accès refusé");
+      window.location.href = "login.html";
+    }
+
+    // Exemple de rendez-vous (backend plus tard)
+    const rdvs = [
+      { id: 1, patient: "Fatou Ndiaye", date: "2026-02-01", heure: "09:00" },
+      { id: 2, patient: "Alioune Diop", date: "2026-02-02", heure: "11:30" },
+      { id: 3, patient: "Demba Dia", date: "2026-02-02", heure: "13h00" },
+      { id: 4, patient: "Goku Nkemtah", date: "2026-03-02", heure: "10:30" },
+      { id: 5, patient: "Modou Diop", date: "2026-03-02", heure: "12:00" },
+      { id: 6, patient: "Moussa Soumaré", date: "2026-03-02", heure: "15:30" },
+      { id: 7, patient: "Marème Konaté", date: "2026-07-02", heure: "16:30" }
+      
+    ];
+
+    const table = document.getElementById("rdvTable");
+    rdvs.forEach(rdv => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${rdv.id}</td><td>${rdv.patient}</td><td>${rdv.date}</td><td>${rdv.heure}</td>`;
+      table.appendChild(tr);
+    });
+  </script>
+</body>
+</html>

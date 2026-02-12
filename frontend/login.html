@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Bienvenue au Cabinet Médical</title>
+  <style>
+    /* Fond avec image */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: url("../assets/hosp6.jpg");
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-size: cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #ffffff;
+    }
+
+    /* Overlay léger vert médical pour lisibilité */
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(165, 208, 239, 0.3); /* Light green overlay */
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 400px;
+      width: 100%;
+      padding: 0 20px;
+    }
+
+    .welcome {
+      margin-bottom: 40px;
+    }
+
+    .welcome h1 {
+      font-size: 3em;
+      margin: 0;
+      color: #ffffff;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .welcome p {
+      font-size: 1.2em;
+      margin-top: 10px;
+      color: #33383d;
+    }
+
+    .login-box {
+      background: rgba(181, 198, 235, 0.85); /* Light teal background for harmony */
+      padding: 30px 25px;
+      border-radius: 15px;
+      width: 100%;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      color: #2a6f8f; /* Dark teal text for readability */
+      border: 1px solid #80cbc4;
+    }
+
+    h2 {
+      color: #424242; /* Muted dark gray for heading */
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: 1px solid #2a6f8f; /* Light gray border */
+      box-sizing: border-box;
+      font-size: 1em;
+      transition: border-color 0.3s;
+      background: rgba(255, 255, 255, 0.9); /* Slight off-white for inputs */
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #2a6f8f;
+      background: #ffffff;
+    }
+
+    button {
+      background: linear-gradient(135deg, #e0e0e0, #2a6f8f); /* Light gray gradient */
+      color: #2a6f8f; /* Dark gray text for contrast */
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #bdbdbd, #9e9e9e);
+      transform: translateY(-2px);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .welcome h1 {
+        font-size: 2.5em;
+      }
+      .welcome p {
+        font-size: 1.1em;
+      }
+      .login-box {
+        padding: 25px 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 10px;
+      }
+      .welcome h1 {
+        font-size: 2em;
+      }
+      .welcome p {
+        font-size: 1em;
+      }
+      .login-box {
+        width: 100%;
+        padding: 20px 15px;
+      }
+      input, select, button {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="welcome">
+      <h1>Bienvenue au Cabinet Médical</h1>
+      <p>Connectez-vous pour accéder à votre espace</p>
+    </div>
+
+    <div class="login-box">
+      <h2>Connexion</h2>
+      <input type="text" id="login" placeholder="Identifiant (email)" required>
+      <input type="password" id="password" placeholder="Mot de passe" required>
+      <select id="role">
+        <option value="">-- Choisir un rôle --</option>
+        <option value="secretaire">Secrétaire</option>
+        <option value="medecin">Médecin</option>
+      </select>
+      <button onclick="login()">Se connecter</button>
+    </div>
+  </div>
+
+  <script>
+    function login() {
+      const loginInput = document.getElementById("login").value;
+      const password = document.getElementById("password").value;
+      const role = document.getElementById("role").value;
+      console.log(loginInput, password, role);
+
+      if (!role) {
+        alert("Veuillez choisir un rôle");
+        return;
+      }
+
+      if ((role === "secretaire" && loginInput === "secretaire@mail.com" && password === "1234") ||
+          (role === "medecin" && loginInput === "medecin@mail.com" && password === "1234")) {
+
+        localStorage.setItem("role", role);
+
+        if (role === "secretaire") {
+          window.location.href = "index.html";
+        } else {
+          window.location.href = "medecin.html";
+        }
+
+      } else {
+        alert("Login ou mot de passe incorrect !");
+      }
+    }
+  </script>
+</body>
+</html>
